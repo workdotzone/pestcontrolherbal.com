@@ -1,0 +1,42 @@
+# pestcontrolherbal.com
+
+Node.js (Express) website. Pages are rendered once at start-up and served from memory. There is no build step and no database.
+
+## Run
+
+    npm install
+    npm start        # http://localhost:3000
+    npm test         # SEO, links, old URLs, booking form
+
+Needs Node 20.12 or newer.
+
+## Edit
+
+| To change | Edit |
+|---|---|
+| Phone, address, hours, social links, "updated" date | `src/site.js` |
+| Service text and prices | `src/data/services.js` |
+| Prices on the home and rates pages | the tables in `src/pages.js` |
+| Area pages | `src/data/areas.js` |
+| Guides | `src/data/guides.js` |
+| Hindi and Marathi | `src/data/languages.js` |
+| Old URL redirects | `src/data/redirects.js` |
+| Colours, type, layout | `src/style.css` |
+| Photos | replace a file in `assets-src/`, then `npm run images` |
+
+Restart the server after editing.
+
+## Enquiries
+
+Each booking is saved to `data/leads.jsonl` (one JSON object per line). Back this folder up and keep it private.
+Copy `.env.example` to `.env` and fill in the SMTP settings to also get each enquiry by email.
+
+## Go live
+
+1. Use a host that runs Node, such as a VPS or a Node hosting plan. Static hosting will not run the booking form.
+2. Set `NODE_ENV=production`, `TRUST_PROXY=1` (behind Cloudflare or Nginx; 2 if both) and a `DATA_DIR` that survives deploys.
+3. On a staging copy set `NOINDEX=1`. Remove it on the live site.
+4. Run `npm ci --omit=dev`, then `npm start` under a process manager such as pm2 or systemd.
+5. After the switch, resubmit `https://pestcontrolherbal.com/sitemap.xml` in Google Search Console.
+
+Run one process only: the form's rate limit is kept in memory.
