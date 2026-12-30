@@ -14,20 +14,30 @@ export function validate(body = {}) {
   return { values, errors, phone: `+91${digits}`, ok: !Object.keys(errors).length };
 }
 
-/** Saves first, then emails. A mail failure never loses the lead. */
+/**
+ * Saves to disk and emails. Resolves if at least one worked, otherwise throws, so the
+ * visitor is never thanked for a lost enquiry. Vercel has no permanent disk: email only.
+ */
 export async function saveLead(values, phone) {
   const lead = { at: new Date().toISOString(), ...values, phone };
+  const jobs = [];
+  if (!process.env.VERCEL) jobs.push(saveToDisk(lead));
+  if (process.env.SMTP_HOST && process.env.LEAD_TO) jobs.push(sendMail(lead));
+  if (!jobs.length) throw new Error('Enquiry not delivered: set SMTP_HOST, SMTP_USER, SMTP_PASS and LEAD_TO.');
+  const results = await Promise.allSettled(jobs);
+  for (const r of results) if (r.status === 'rejected') console.error('Enquiry delivery problem:', r.reason.message);
+  if (results.every((r) => r.status === 'rejected')) throw new Error('Enquiry could not be saved or emailed.');
+}
+
+async function saveToDisk(lead) {
   await mkdir(dir(), { recursive: true });
   await appendFile(join(dir(), 'leads.jsonl'), JSON.stringify(lead) + '\n', { mode: 0o600 });
-  if (process.env.SMTP_HOST && process.env.LEAD_TO) {
-    sendMail(lead).catch((e) => console.error('Lead saved, but the email failed:', e.message));
-  }
 }
 
 function sendMail(l) {
   const port = Number(process.env.SMTP_PORT || 587);
   return nodemailer
-    .createTransport({ host: process.env.SMTP_HOST, port, secure: port === 465, auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } })
+    .createTransport({ host: process.env.SMTP_HOST, port, connectionTimeout: 8000, socketTimeout: 8000, secure: port === 465, auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } })
     .sendMail({
       from: process.env.SMTP_USER, to: process.env.LEAD_TO,
       subject: `New enquiry: ${l.pest || 'pest control'}${l.area ? ` in ${l.area}` : ''}`,

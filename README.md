@@ -31,9 +31,17 @@ Restart the server after editing.
 Each booking is saved to `data/leads.jsonl` (one JSON object per line). Back this folder up and keep it private.
 Copy `.env.example` to `.env` and fill in the SMTP settings to also get each enquiry by email.
 
-## Go live
+## Go live on Vercel
 
-1. Use a host that runs Node, such as a VPS or a Node hosting plan. Static hosting will not run the booking form.
+Vercel runs `server.js` as a function and serves `public/` from its CDN. It has no permanent disk, so **enquiries are only delivered by email there**.
+
+1. In Project Settings > Environment Variables add `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` and `LEAD_TO`, then redeploy.
+2. Submit the form once and check that the email arrives. Without these settings the form asks visitors to call or WhatsApp instead.
+3. Then connect the domain and resubmit the sitemap in Google Search Console.
+
+## Go live on your own server
+
+1. Use a host that runs Node, such as a VPS or a Node hosting plan.
 2. Set `NODE_ENV=production`, `TRUST_PROXY=1` (behind Cloudflare or Nginx; 2 if both) and a `DATA_DIR` that survives deploys.
 3. On a staging copy set `NOINDEX=1`. Remove it on the live site.
 4. Run `npm ci --omit=dev`, then `npm start` under a process manager such as pm2 or systemd.

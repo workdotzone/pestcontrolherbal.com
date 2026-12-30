@@ -5,12 +5,12 @@ import { jsonLd, business, website, webpage, breadcrumbs } from './schema.js';
 
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
-const v = (file) => createHash('sha1').update(readFileSync(new URL(`../public/${file}`, import.meta.url))).digest('hex').slice(0, 8);
-export const asset = (file) => `/${file}?v=${v(file)}`;
+// Read from src/, never public/: Vercel serves public/ from its CDN and leaves it out of the function.
+export const clientJs = readFileSync(new URL('./client.js', import.meta.url), 'utf8');
+const js = `/app.js?v=${createHash('sha1').update(clientJs).digest('hex').slice(0, 8)}`;
 // CSS is inlined to save a round trip on slow phones. The hash lets the CSP allow only this block.
 const css = readFileSync(new URL('./style.css', import.meta.url), 'utf8').replace(/\s*\n\s*/g, '');
 export const cssHash = `'sha256-${createHash('sha256').update(css).digest('base64')}'`;
-const js = asset('app.js');
 
 const paths = {
   phone: '<path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/>',

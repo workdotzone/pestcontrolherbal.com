@@ -6,7 +6,7 @@ import { join } from 'node:path';
 
 process.env.DATA_DIR = mkdtempSync(join(tmpdir(), 'leads-'));
 delete process.env.SMTP_HOST;
-const { app } = await import('../server.js');
+const { default: app } = await import('../server.js');
 const { indexable, pages } = await import('../src/pages.js');
 const { areas, areaBySlug } = await import('../src/data/areas.js');
 const { site } = await import('../src/site.js');
@@ -114,4 +114,12 @@ test('booking form saves good leads and rejects bad ones', async () => {
   let last;
   for (let i = 0; i < 5; i++) last = await post({ name: 'Test Person', phone: '9876543210' });
   assert.equal(last.status, 429);
+});
+
+test('on Vercel: starts without public/, and never thanks a visitor for a lost enquiry', async () => {
+  // Vercel leaves public/ out of the function, so no server code may read it at start-up.
+  for (const f of ['src/layout.js', 'src/pages.js', 'src/leads.js']) assert.ok(!/readFile\w*\([^)]*public/.test(readFileSync(f, 'utf8')), f);
+  const { saveLead } = await import('../src/leads.js');
+  process.env.VERCEL = '1';
+  try { await assert.rejects(saveLead({ name: 'Test Person' }, '+919876543210'), /SMTP_HOST/); } finally { delete process.env.VERCEL; }
 });

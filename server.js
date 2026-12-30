@@ -5,15 +5,16 @@ import { fileURLToPath } from 'node:url';
 import { site } from './src/site.js';
 import { pages, notFound, errorPage, appointmentPage, sitemap, robots, llms } from './src/pages.js';
 import { redirects, isOldCleaningUrl, cleaningHub } from './src/data/redirects.js';
-import { cssHash } from './src/layout.js';
+import { cssHash, clientJs } from './src/layout.js';
 import { validate, saveLead } from './src/leads.js';
 
 if (existsSync('.env')) process.loadEnvFile('.env');
 
 export const app = express();
+export default app; // used by Vercel
 app.disable('x-powered-by');
 // Number of proxies in front of Node (Cloudflare alone = 1). Needed for a correct visitor IP.
-app.set('trust proxy', Number(process.env.TRUST_PROXY || 0));
+app.set('trust proxy', Number(process.env.TRUST_PROXY || (process.env.VERCEL ? 1 : 0)));
 app.use(compression());
 
 const csp = [
@@ -40,6 +41,8 @@ app.get('/robots.txt', (req, res) => res.type('text').send(robots));
 app.get('/sitemap.xml', (req, res) => res.type('application/xml').send(sitemap()));
 app.get('/llms.txt', (req, res) => res.type('text/plain').send(llms()));
 
+app.get('/app.js', (req, res) => res.type('text/javascript').set('Cache-Control', 'public, max-age=31536000, immutable').send(clientJs));
+
 app.use(express.static(fileURLToPath(new URL('public', import.meta.url)), {
   index: false, redirect: false,
   setHeaders: (res, path) => res.set('Cache-Control', /\.(css|js|woff2)$/.test(path) ? 'public, max-age=31536000, immutable' : 'public, max-age=2592000'),
@@ -61,6 +64,8 @@ app.get(/.*/, (req, res, next) => {
   const page = pages.get(req.path);
   if (page) {
     res.set('Cache-Control', page.noindex ? 'no-store' : 'public, max-age=300, stale-while-revalidate=86400');
+    // Vercel's CDN keeps pages until the next deployment, so visitors rarely wait for a cold start.
+    if (!page.noindex) res.set('Vercel-CDN-Cache-Control', 'max-age=86400');
     return html(res, page.html);
   }
   const to = resolveOld(req.path);
