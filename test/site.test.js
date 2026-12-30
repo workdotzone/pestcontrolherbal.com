@@ -150,3 +150,8 @@ test('every page shows 12 FAQs and its schema matches them', () => {
   }
   assert.deepEqual(problems, []);
 });
+
+test('the only email address on the site is the one in site.js', async () => {
+  const found = new Set([...pages.values()].map((p) => p.html).concat(await (await get('/llms.txt')).text()).flatMap((h) => h.match(/[\w.+-]+@[\w-]+\.[a-z][\w.]*[a-z]/gi) ?? []));
+  assert.deepEqual([...found], [site.email]);
+});

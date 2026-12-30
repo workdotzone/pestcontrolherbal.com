@@ -1,5 +1,6 @@
 // Extra questions for every other page, one per line: Question? | Answer
 import { parse } from './faqs-services.js';
+import { site } from '../site.js';
 
 export const pageFaqs = Object.fromEntries(Object.entries({
   '/': `
@@ -69,7 +70,7 @@ Where can I read customer reviews? | On our Google listing. We cannot edit those
 Do you give written terms? | Yes. The price, the work and the re-treatment terms are written on your quote.
 Do you work for large companies as well as families? | Yes. We treat single rooms, full societies, restaurants, offices and warehouses.
 What do you do about bees and snakes? | We prefer moving bees where it is safe. Live snakes are for the Forest Department on 1926, and we help with prevention.
-How do I give feedback or make a complaint? | Call +91 99200 59059 or email info@pestcontrolherbal.com with your address and visit date, so we can look into it.`,
+How do I give feedback or make a complaint? | Call +91 99200 59059 or email ${site.email} with your address and visit date, so we can look into it.`,
   '/contact.html': `
 What is the phone number of Herbal Pest Control Mumbai? | Call +91 99200 59059 or +91 63903 27358. The first number is also on WhatsApp.
 Are you open on Sundays and public holidays? | Our phones are open 24 hours, every day. Visit times on a holiday depend on the team available.
@@ -77,7 +78,7 @@ Can I send photos on WhatsApp? | Yes. Send them to +91 99200 59059 with your are
 What details should I keep ready when I call? | Your area, home size, the pest or signs, when you first saw them, and whether there are children, pets or anyone with asthma.
 Can I visit the office without calling? | Please call first. The team is often out on jobs, and most questions can be answered by phone.
 How soon will you call back after I fill in the form? | As soon as a team member is free. If it is urgent, calling is faster than the form.
-Which email address should I use for a business enquiry? | Write to info@pestcontrolherbal.com with the site address, floor area and working hours.
+Which email address should I use for a business enquiry? | Write to ${site.email} with the site address, floor area and working hours.
 How do I reach the Girgaon office? | It is in 3rd Kumbharwada, Khetwadi, near Moti Talkies. Use the directions link on this page to open it in Google Maps.
 Whom do I call about a visit already booked? | Call the same number and give your name, mobile number and area. That is enough to find your booking.
 Can I speak to someone in Hindi or Marathi? | Yes. Our team speaks English, Hindi and Marathi.
@@ -103,7 +104,7 @@ Do you sell or rent customer data? | No. We do not sell your details.
 Does this website use cookies? | Yes, Google Analytics sets cookies to count visits. The site works normally if you block them.
 How can I block analytics cookies? | Use your browser's privacy settings or private mode, or block third-party scripts. No page depends on them.
 Does the contact page share my location with Google? | Only if you press the map button. Until then, the map is not loaded.
-How do I ask for my data to be deleted? | Email info@pestcontrolherbal.com or call us with the number you used. We may have to keep records needed for warranty or tax.
+How do I ask for my data to be deleted? | Email ${site.email} or call us with the number you used. We may have to keep records needed for warranty or tax.
 Can I see what you hold about me? | Yes. Ask by email or phone, and we will share it after checking that the number or email is yours.
 How long do you keep an enquiry? | Only as long as it is needed for service, warranty, tax or legal reasons.
 Are WhatsApp messages covered by this policy? | We use what you send only to help you. WhatsApp itself handles messages under its own privacy policy.

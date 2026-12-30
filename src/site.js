@@ -9,7 +9,7 @@ export const site = {
   phone2: '+916390327358',
   phone2Display: '+91 63903 27358',
   whatsapp: '919920059059',
-  email: 'info@pestcontrolherbal.com',
+  email: 'jitendra.gupta700@gmail.com',
   // Matches the Google Business Profile pin embedded on the previous contact page.
   address: {
     street: '3rd Floor, Aman HSC, 301, D. Mahimtura Marg, near Moti Talkies, 3rd Kumbharwada, Khetwadi, Girgaon',
