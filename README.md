@@ -31,6 +31,16 @@ Restart the server after editing.
 Each booking is saved to `data/leads.jsonl` (one JSON object per line). Back this folder up and keep it private.
 Copy `.env.example` to `.env` and fill in the SMTP settings to also get each enquiry by email.
 
+## FAQs
+
+Every page shows exactly 12 questions, and the same list feeds its FAQPage schema. Edit them as `Question? | Answer` lines:
+
+- `src/data/faqs-services.js`: service pages
+- `src/data/faqs-areas.js`: area pages
+- `src/data/faqs-pages.js`: all other pages, Hindi and Marathi
+
+Cost, preparation and coverage answers are built from the prices and areas, so they stay correct when those change. `npm test` fails if a page does not have 12, if the schema differs from the page, or if an answer is copied across many pages.
+
 ## Go live on Vercel
 
 Vercel runs `server.js` as a function and serves `public/` from its CDN. It has no permanent disk, so **enquiries are only delivered by email there**.

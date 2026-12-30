@@ -123,3 +123,30 @@ test('on Vercel: starts without public/, and never thanks a visitor for a lost e
   process.env.VERCEL = '1';
   try { await assert.rejects(saveLead({ name: 'Test Person' }, '+919876543210'), /SMTP_HOST/); } finally { delete process.env.VERCEL; }
 });
+
+test('every page shows 12 FAQs and its schema matches them', () => {
+  const plain = (s) => text(s.replace(/<[^>]+>/g, ''));
+  const problems = [], questions = new Map(), answers = new Map();
+  for (const path of indexable()) {
+    const h = pages.get(path).html;
+    const shown = [...h.matchAll(/<details><summary><h3>(.*?)<\/h3><\/summary><p>(.*?)<\/p><\/details>/gs)].map((m) => [plain(m[1]), plain(m[2])]);
+    const nodes = JSON.parse(h.match(/ld\+json">(.*?)<\/script>/s)[1])['@graph'].filter((n) => n['@type'] === 'FAQPage');
+    if (shown.length !== 12) problems.push(`${path} shows ${shown.length}`);
+    if (nodes.length !== 1) { problems.push(`${path} has ${nodes.length} FAQPage blocks`); continue; }
+    const marked = nodes[0].mainEntity.map((q) => [plain(q.name), plain(q.acceptedAnswer.text)]);
+    if (JSON.stringify(marked) !== JSON.stringify(shown)) problems.push(`${path} schema differs from the page`);
+    if (new Set(shown.map(([q]) => q)).size !== shown.length) problems.push(`${path} repeats a question`);
+    for (const [q, a] of shown) {
+      if (!/[?？]$/.test(q) || a.length < 15) problems.push(`${path} weak FAQ: ${q}`);
+      questions.set(q, [...(questions.get(q) ?? []), path]); answers.set(a, [...(answers.get(a) ?? []), path]);
+    }
+  }
+  // Pest questions may be shared by a service page and a few areas, never by many pages.
+  for (const [a, p] of answers) if (p.length > 6) problems.push(`${p.length} pages share: ${a.slice(0, 60)}`);
+  const areaPaths = areas.map((a) => `/pest-control-${a.slug}.html`);
+  for (let i = 0; i < areaPaths.length; i++) for (let j = i + 1; j < areaPaths.length; j++) {
+    const both = [...answers.values()].filter((p) => p.includes(areaPaths[i]) && p.includes(areaPaths[j])).length;
+    if (both > 1) problems.push(`${areaPaths[i]} and ${areaPaths[j]} share ${both} answers`);
+  }
+  assert.deepEqual(problems, []);
+});

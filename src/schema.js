@@ -59,9 +59,16 @@ export const faqPage = (path, faqs) => ({
   mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: strip(a) } })),
 });
 
-export const service = ({ path, name, desc, area }) => ({
+// "₹3,000 – ₹4,000 per treatment" becomes a price range. Rows without two prices are left out.
+const offers = (prices = []) => prices.flatMap(([job, text]) => {
+  const [min, max] = [...text.matchAll(/₹([\d,]+)/g)].map((m) => Number(m[1].replace(/,/g, '')));
+  return max ? [{ '@type': 'Offer', name: job, priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'INR', minPrice: min, maxPrice: max } }] : [];
+});
+
+export const service = ({ path, name, desc, area, prices }) => ({
   '@type': 'Service', '@id': u(path) + '#service', name, serviceType: name, description: desc, url: u(path),
   provider: { '@id': BIZ }, areaServed: { '@type': area ? 'Place' : 'City', name: area ?? 'Mumbai' },
+  ...(prices && { offers: offers(prices) }),
 });
 
 export const article = ({ path, title, desc }) => ({
