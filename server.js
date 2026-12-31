@@ -38,7 +38,9 @@ app.use((req, res, next) => {
 const html = (res, body, status = 200) => res.status(status).type('html').send(body);
 
 app.get('/robots.txt', (req, res) => res.type('text').send(robots));
-app.get('/sitemap.xml', (req, res) => res.type('application/xml').send(sitemap()));
+// Browsers style raw XML with inline CSS. The site-wide policy blocks that and shows a jumble of text.
+app.get('/sitemap.xml', (req, res) => res.type('application/xml')
+  .set('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'self'").send(sitemap()));
 app.get('/llms.txt', (req, res) => res.type('text/plain').send(llms()));
 
 app.get('/app.js', (req, res) => res.type('text/javascript').set('Cache-Control', 'public, max-age=31536000, immutable').send(clientJs));

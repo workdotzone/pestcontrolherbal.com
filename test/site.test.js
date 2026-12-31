@@ -81,7 +81,10 @@ test('area pages are really different from each other', () => {
 });
 
 test('crawl files', async () => {
-  const xml = await (await get('/sitemap.xml')).text();
+  const map = await get('/sitemap.xml');
+  assert.match(map.headers.get('content-type'), /application\/xml/);
+  assert.match(map.headers.get('content-security-policy'), /style-src 'unsafe-inline'/); // or browsers show it as a jumble
+  const xml = await map.text();
   assert.equal(all(/<loc>(.*?)<\/loc>/g, xml).length, indexable().length);
   assert.ok(!xml.includes('thank-you'));
   assert.match(await (await get('/robots.txt')).text(), /Sitemap: https:\/\/pestcontrolherbal\.com\/sitemap\.xml/);

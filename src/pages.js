@@ -289,7 +289,7 @@ export const indexable = () => [...pages].filter(([, p]) => !p.noindex).map(([pa
 
 export const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${indexable().map((p) => `<url><loc>${site.url}${p}</loc><lastmod>${site.updated}</lastmod></url>`).join('\n')}
+${indexable().map((p) => `  <url>\n    <loc>${site.url}${p}</loc>\n    <lastmod>${site.updated}</lastmod>\n  </url>`).join('\n')}
 </urlset>`;
 export const robots = `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`;
 
