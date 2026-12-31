@@ -182,8 +182,9 @@ tbody th{font-weight:550;color:var(--ink)}
 .prose h1{font-size:clamp(2.1rem,4.4vw,3.3rem)}
 .prose h2{margin-top:2.75rem;margin-bottom:.75rem}
 .prose ul{list-style:disc;padding-left:1.3rem}
+.prose ol{list-style:decimal;padding-left:1.5rem}
 .prose li{padding:.25rem 0}
-.prose ul+p,.prose p+p{margin-top:1rem}
+.prose ul+p,.prose ol+p,.prose p+p,.prose .table-wrap+p{margin-top:1rem}
 .prose .lead{margin-top:1rem}
 .map{min-height:22rem;border-radius:16px;background:var(--pista);display:grid;place-items:center;overflow:hidden}
 .map iframe{width:100%;height:100%;min-height:22rem;border:0}

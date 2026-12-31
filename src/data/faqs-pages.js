@@ -167,6 +167,17 @@ What do termite droppings look like? | The common Mumbai termites use theirs to 
 Can I throw away the damaged piece and be safe? | For borer, perhaps, if nothing else shows holes. For termites, no, because the colony is in the wall or soil.
 Does termite treatment also kill wood borer? | Not fully. A wall barrier does not reach borer larvae, which need oil injected into their holes.
 What does it cost to treat one piece of furniture? | About ₹500 to ₹1,500 for termites and ₹800 to ₹1,500 for wood borer, depending on size.`,
+  '/guides/check-for-bed-bugs-after-travel.html': `
+Will a normal cold wash kill bed bugs in clothes? | Not reliably. Heat is what kills them, so use the hottest wash the fabric allows. A dryer on high heat works as well.
+What should I do with clothes that cannot be washed hot? | Seal them in a bag and have them dry-cleaned, telling the cleaner why. Small items can be frozen at -18°C for at least three days.
+Does leaving a suitcase in the sun kill bed bugs? | Do not depend on it. January sun in Mumbai rarely makes the inside hot enough, and bugs move to the shaded side. Vacuuming and inspection come first.
+Are bed bugs common on Indian trains? | They can be found in any place where many people sleep, including sleeper and AC coaches. Keep bags zipped and check your clothes when you get home.
+Can bed bugs travel on the clothes I am wearing? | It is possible, but they prefer bags and bedding that stay still. Change when you reach home and put the travel clothes in the wash.
+I found one bed bug. Does that mean there are more? | Not always, but assume so until you have checked. Look at the whole bed, the sofa and the suitcase, and repeat the check each week.
+Should I tell the hotel if I find bed bugs? | Yes. Send them a photo, the room number and your dates. It helps them treat the room and protects the next guest.
+Do children need any special care if they have been bitten? | Keep nails short and wash the bites with soap and water. See a doctor if the skin becomes hot, swollen or infected.
+Should I treat my home as a precaution after every trip? | No. Checks and hot washing are enough if there are no signs. Pay for treatment only when a bug, eggs or droppings have been found.
+Can you confirm a bed bug from a photo? | Usually, if it is sharp and close. Place a coin beside the insect and send the photo on WhatsApp with a note of where you found it.`,
   '/guides/prepare-home-for-pest-control.html': `
 Do I need to empty kitchen cabinets? | For gel treatment, only the one under the sink. For grain pests, take out every food container.
 Should I cover the fish tank? | Yes. Cover it and switch off the air pump during the work, and switch it on again once the room has been aired.

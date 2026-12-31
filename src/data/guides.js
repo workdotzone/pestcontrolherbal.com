@@ -89,4 +89,36 @@ export const guides = [
 <ul><li>Keep children and pets out until surfaces are dry.</li><li>Open windows for half an hour.</li><li>Wipe counters before cooking, but not the gel dots.</li><li>Mop the centre of the room only, for about a week.</li><li>Expect to see more insects for two or three days. That is normal.</li></ul>`,
     faqs: [['Can I cook on the same day?', 'Yes, after surfaces are dry and you have wiped the counters. Gel dots inside hinges can stay.'], ['When can I mop after pest control?', 'Mop the middle of the floor the next day. Leave the edges and skirting alone for about a week, so the treatment keeps working.']],
   },
+  {
+    slug: 'check-for-bed-bugs-after-travel', title: 'How to Check for Bed Bugs After Travel',
+    h1: 'Back from a trip? How to check for bed bugs before they settle in',
+    desc: 'Home from a holiday, wedding or train journey? A simple luggage routine, a three-week check and what to do if you find a bed bug in your Mumbai home.',
+    answer: 'Unpack on a bare floor, never on the bed. Put every washable item straight into a hot wash, vacuum the suitcase seams and empty the vacuum outside. Then check your mattress seams once a week for three weeks. If you find even one live bug or a cluster of dark spots, do not move the bedding to another room.',
+    body: () => `
+<h2>Why check in January?</h2>
+<p>December and January bring school holidays, weddings and visits home. Families come back with bags that have spent nights in hotels, guest rooms and sleeper coaches. Bed bugs do not fly or jump far. They travel by hiding in luggage, bedding and clothes, and a clean, expensive hotel can have them as easily as a cheap one.</p>
+<h2>The first hour at home</h2>
+<ol><li><strong>Stop at the door.</strong> Leave suitcases in the balcony, the bathroom or on bare tiles. Keep them off beds, sofas and carpets.</li><li><strong>Bag the clothes.</strong> Put worn and unworn clothes into closed bags and carry them straight to the washing machine.</li><li><strong>Wash hot.</strong> Use the hottest setting the fabric allows. A tumble dryer on high heat also kills bed bugs, if you have one.</li><li><strong>Check the suitcase.</strong> Shine a phone torch along seams, zips, pockets, wheels and the handle gap.</li><li><strong>Vacuum it.</strong> Go over the seams, then empty the vacuum into a bag, tie it and take it out of the flat.</li><li><strong>Store it away from the bedroom.</strong> A loft or a sealed bag is better than under the bed.</li></ol>
+<h2>What are you looking for?</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Sign</th><th scope="col">What it looks like</th><th scope="col">Where to look</th></tr></thead><tbody>
+<tr><th scope="row">Adult bug</th><td>Flat, brown, about the size of an apple seed</td><td>Mattress piping, cot joints</td></tr>
+<tr><th scope="row">Eggs</th><td>White, about the size of a pinhead</td><td>Screw holes, wood cracks</td></tr>
+<tr><th scope="row">Droppings</th><td>Dark dots that smear when wet</td><td>Sheets, headboard, wall edge</td></tr>
+<tr><th scope="row">Shed skins</th><td>Pale, empty shells</td><td>Under the mattress, sofa folds</td></tr>
+<tr><th scope="row">Bites</th><td>Itchy marks, often in a line</td><td>Arms, neck and legs after sleep</td></tr>
+</tbody></table></div>
+<p>Bites alone are not proof, because mosquitoes bite in January too. Look for at least one of the other signs.</p>
+<h2>The three-week check</h2>
+<p>One look on the first night is not enough. A few bugs or eggs can go unseen, and eggs take about one to two weeks to hatch.</p>
+<ul><li><strong>Day 7:</strong> lift the mattress and check the piping and the four cot corners.</li><li><strong>Day 14:</strong> repeat, and add the sofa and the headboard.</li><li><strong>Day 21:</strong> check once more. If there are no signs, you can relax.</li></ul>
+<h2>What if you had guests to stay?</h2>
+<p>Do the same check on the guest bed after they leave. Wash the bedding hot, and look at the mattress on the floor or the folding cot too. There is no need to blame anyone, since most people do not know they are carrying bed bugs.</p>
+<h2>If you find one</h2>
+<ul><li>Catch it with clear tape, and take a sharp photo.</li><li>Keep sleeping in the same room. Moving to the sofa can take the bugs with you.</li><li>Do not carry the mattress or bedding through the house.</li><li>Do not use kerosene, petrol or foggers. They are dangerous, and they rarely reach the cracks where bugs hide.</li><li>Act in the same week. A few bugs in one cot are far easier to clear than a whole flat.</li></ul>
+<p>Our page on ${L('bed-bug-control', 'bed bug treatment')} explains the steam method, the three follow-up visits and the prices, which start at ₹4,000 for a 1 BHK.</p>
+<h2>Before your next trip</h2>
+<ul><li>Pull back the sheet and check the mattress corners before you put your bags down.</li><li>Keep luggage on a hard rack or in the bathroom, and check the rack first.</li><li>Pack a large plastic bag for worn clothes.</li><li>On an overnight train, keep bags zipped and off the berth where you sleep.</li></ul>
+<p class="fine">Heat, cold and inspection advice checked against the <a href="https://www.epa.gov/bedbugs" rel="noopener" target="_blank">US Environmental Protection Agency’s bed bug pages</a>.</p>`,
+    faqs: [['How soon after a trip will I notice bed bugs?', 'It can take several weeks. A few bugs hide well, and some people do not react to bites at all. That is why three weekly checks are better than one.'], ['Can bed bugs live inside an empty suitcase?', 'Yes. They can survive for months without feeding. Vacuum the seams and keep the case sealed or away from bedrooms between trips.']],
+  },
 ];

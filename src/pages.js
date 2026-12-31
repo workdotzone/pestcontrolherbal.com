@@ -177,9 +177,9 @@ ${faqBlock(faqs, `Pest control in ${a.name.replace(/ \(.*/, '')}: your questions
 add('/guides.html', {
   faqs: forPage('/guides.html'),
   title: 'Pest Control Guides for Mumbai Homes', pageType: 'CollectionPage',
-  desc: 'Plain guides for Mumbai homes: herbal vs chemical pest control, a monsoon checklist, termite or wood borer, and how to prepare for a visit.',
+  desc: 'Plain guides for Mumbai homes: herbal vs chemical pest control, monsoon checklist, termite or wood borer, bed bugs after travel and visit preparation.',
   trail: [['Guides', '/guides.html']],
-  body: `<section class="wrap page-head"><h1>Pest control guides for Mumbai homes</h1><p class="lead">Short, practical answers you can use whether or not you book with us.</p></section><section class="wrap sec"><ul class="arealist guides">${guides.map((g) => `<li><a href="/guides/${g.slug}.html"><strong>${g.h1}</strong></a><span>${g.desc}</span></li>`).join('')}</ul></section>${faqBlock(forPage('/guides.html'), 'Pest questions, short answers')}${cta('Still have a question?', 'Ask us on WhatsApp. A photo helps.')}`,
+  body: `<section class="wrap page-head"><h1>Pest control guides for Mumbai homes</h1><p class="lead">Short, practical answers you can use whether or not you book with us.</p></section><section class="wrap sec"><ul class="arealist guides">${[...guides].reverse().map((g) => `<li><a href="/guides/${g.slug}.html"><strong>${g.h1}</strong></a><span>${g.desc}</span></li>`).join('')}</ul></section>${faqBlock(forPage('/guides.html'), 'Pest questions, short answers')}${cta('Still have a question?', 'Ask us on WhatsApp. A photo helps.')}`,
 });
 for (const g of guides) {
   const path = `/guides/${g.slug}.html`;
