@@ -14,7 +14,7 @@ Needs Node 20.12 or newer.
 
 | To change | Edit |
 |---|---|
-| Phone, address, hours, social links, "updated" date | `src/site.js` |
+| Phone, address, hours, social links | `src/site.js` |
 | Service text and prices | `src/data/services.js` |
 | Prices on the home and rates pages | the tables in `src/pages.js` |
 | Area pages | `src/data/areas.js` |
@@ -30,6 +30,12 @@ Restart the server after editing.
 
 Each booking is saved to `data/leads.jsonl` (one JSON object per line). Back this folder up and keep it private.
 Copy `.env.example` to `.env` and fill in the SMTP settings to also get each enquiry by email.
+
+## Page dates
+
+After changing any text, price or FAQ, run `npm run dates`. Pages whose content changed get today's date in the visible "Updated" line, the schema and the sitemap. Other pages keep their date. `npm test` fails if you forget.
+
+Never change dates without changing content. Google trusts these dates only while they match real changes.
 
 ## FAQs
 

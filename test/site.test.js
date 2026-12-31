@@ -158,3 +158,20 @@ test('the only email address on the site is the one in site.js', async () => {
   const found = new Set([...pages.values()].map((p) => p.html).concat(await (await get('/llms.txt')).text()).flatMap((h) => h.match(/[\w.+-]+@[\w-]+\.[a-z][\w.]*[a-z]/gi) ?? []));
   assert.deepEqual([...found], [site.email]);
 });
+
+test('page dates are real and agree on the page, in the schema and in the sitemap', async () => {
+  const { dates } = await import('../src/data/dates.js');
+  const { fingerprint } = await import('../src/dates.js');
+  const xml = await (await get('/sitemap.xml')).text();
+  const map = new Map([...xml.matchAll(/<loc>(.*?)<\/loc>\s*<lastmod>(.*?)<\/lastmod>/g)].map((m) => [m[1], m[2]]));
+  const tomorrow = new Date(Date.now() + 864e5).toISOString().slice(0, 10), problems = [];
+  for (const path of indexable()) {
+    const h = pages.get(path).html;
+    const shown = all(/<p class="updated">.*?datetime="(.*?)"/g, h);
+    const page = JSON.parse(h.match(/ld\+json">(.*?)<\/script>/s)[1])['@graph'].find((n) => n['@id']?.endsWith('#page'));
+    if (dates[path]?.print !== fingerprint(h)) problems.push(`${path} content changed: run "npm run dates"`);
+    if (shown.length !== 1 || shown[0] !== page.dateModified || shown[0] !== map.get(site.url + path)) problems.push(`${path} dates disagree`);
+    if (shown[0] > tomorrow) problems.push(`${path} is dated in the future`);
+  }
+  assert.deepEqual(problems, []);
+});

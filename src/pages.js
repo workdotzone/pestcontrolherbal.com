@@ -6,6 +6,7 @@ import { languages } from './data/languages.js';
 import { cleaningHub } from './data/redirects.js';
 import { layout, esc, picture, callBtn, waBtn, icon } from './layout.js';
 import { faqPage, service as serviceSchema, article } from './schema.js';
+import { dateOf, latest } from './dates.js';
 import { building } from './building.js';
 import { forPage, forService, forArea } from './faqs.js';
 
@@ -130,7 +131,7 @@ add('/pest-control-rates-mumbai.html', {
   title: 'Pest Control Rates in Mumbai | 1, 2 & 3 BHK Price List',
   desc: 'Pest control price list for Mumbai: 1 BHK from ₹2,000, 2 BHK from ₹3,500. Rates for cockroach, termite, bed bug, rat, mosquito and bird netting.',
   trail: [['Rates', '/pest-control-rates-mumbai.html']], faqs: rateFaqs,
-  body: `<section class="wrap page-head"><h1>Pest control rates in Mumbai</h1><p class="lead">General pest control in Mumbai costs ₹2,000 to ₹4,000 for a 1 BHK, ₹3,500 to ₹6,000 for a 2 BHK and ₹5,000 to ₹10,000 for a 3 BHK. Termites, bed bugs, rats and bird netting are priced separately.</p><p class="fine">Updated ${site.updatedDisplay}. The inspection is free and you get a fixed quote before work starts.</p></section>
+  body: `<section class="wrap page-head"><h1>Pest control rates in Mumbai</h1><p class="lead">General pest control in Mumbai costs ₹2,000 to ₹4,000 for a 1 BHK, ₹3,500 to ₹6,000 for a 2 BHK and ₹5,000 to ₹10,000 for a 3 BHK. Termites, bed bugs, rats and bird netting are priced separately.</p><p class="fine">The inspection is free and you get a fixed quote before work starts.</p></section>
 <section class="wrap sec"><h2>By home size</h2>${table(['Treatment', '1 BHK', '2–3 BHK'], [['General pest control', '₹2,000 – ₹4,000', '₹3,500 – ₹10,000'], ['Cockroach', '₹3,000 – ₹4,000', '₹5,000 – ₹7,000'], ['Termite', '₹3,500 – ₹5,000', '₹5,000 – ₹8,000'], ['Bed bug', '₹4,000 – ₹6,000', '₹7,000 – ₹12,000'], ['Ant', '₹1,500 – ₹2,500', '₹2,500 – ₹4,000'], ['Spider', '₹1,500 – ₹2,500', '₹2,500 – ₹4,000'], ['Silverfish', '₹2,500 – ₹4,000', '₹4,000 – ₹7,000']])}</section>
 <section class="wrap sec"><h2>By job</h2>${table(['Service', 'Job', 'Usual price'], ['rodent-control', 'mosquito-control', 'bird-netting', 'wood-borer-control', 'rat-guard', 'commercial-pest-control', 'fly-control'].flatMap((k) => serviceBySlug[k].prices.map(([j, p]) => [`<a href="/${k}.html">${serviceBySlug[k].name}</a>`, j, p])))}</section>
 <section class="pista"><div class="wrap"><h2>What changes the price</h2><ul class="ticks cols"><li>Carpet area and number of rooms</li><li>How far the pest has spread</li><li>Follow-up visits the pest needs</li><li>Access, such as height work or shafts</li><li>Damage that has to be sealed or repaired</li><li>Working hours, for shops and offices</li></ul></div></section>
@@ -187,7 +188,7 @@ for (const g of guides) {
     faqs,
     title: g.title, desc: g.desc, trail: [['Guides', '/guides.html'], [g.title.split(/[:?]/)[0], path]],
     schema: [article({ path, title: g.title, desc: g.desc })],
-    body: `<article class="wrap prose"><h1>${g.h1}</h1><p class="fine">By ${site.name}. Updated ${site.updatedDisplay}.</p><p class="lead">${g.answer}</p>${g.body()}</article>${faqBlock(faqs)}${cta('Want us to take a look?', 'The inspection is free and there is no obligation.')}`,
+    body: `<article class="wrap prose"><h1>${g.h1}</h1><p class="fine">By ${site.name}</p><!--updated--><p class="lead">${g.answer}</p>${g.body()}</article>${faqBlock(faqs)}${cta('Want us to take a look?', 'The inspection is free and there is no obligation.')}`,
   });
 }
 
@@ -240,7 +241,7 @@ add('/privacy-policy.html', {
   faqs: forPage('/privacy-policy.html'),
   title: 'Privacy Policy | Herbal Pest Control Mumbai', desc: 'How Herbal Pest Control Mumbai collects, uses, stores and deletes the details you share through this website, by phone or on WhatsApp.',
   trail: [['Privacy policy', '/privacy-policy.html']],
-  body: `<article class="wrap prose"><h1>Privacy policy</h1><p class="fine">Updated ${site.updatedDisplay}</p>
+  body: `<article class="wrap prose"><h1>Privacy policy</h1><!--updated-->
 <h2>What we collect</h2><p>When you request a call back we store your name, mobile number, area, the pest problem and any message you add. If you contact us by phone, email or WhatsApp, we receive what you share there.</p>
 <h2>How we use it</h2><p>We use it to call you back, quote, carry out the service and handle follow-ups or warranty visits. We do not sell your details.</p>
 <h2>Website analytics</h2><p>We use Google Analytics to see which pages are visited. It sets cookies and processes technical data such as device type and approximate location. You can block it in your browser settings and the site will still work. The contact page loads Google Maps only if you press the map button.</p>
@@ -251,7 +252,7 @@ add('/terms-conditions.html', {
   faqs: forPage('/terms-conditions.html'),
   title: 'Terms and Conditions | Herbal Pest Control Mumbai', desc: 'Terms for pest control and cleaning services by Herbal Pest Control Mumbai: quotes, preparation, re-treatment cover, payment and rescheduling.',
   trail: [['Terms', '/terms-conditions.html']],
-  body: `<article class="wrap prose"><h1>Terms and conditions</h1><p class="fine">Updated ${site.updatedDisplay}</p>
+  body: `<article class="wrap prose"><h1>Terms and conditions</h1><!--updated-->
 <h2>Quotes</h2><p>Prices on this website are ranges for planning. The price you pay is the one in the quote you accept after inspection. If the job turns out to be different, we will ask before changing it.</p>
 <h2>Preparation and safety</h2><p>Please follow the preparation steps and stay out of treated rooms for the time your technician gives you. Tell us beforehand about pregnancy, infants, asthma, allergies and pets.</p>
 <h2>Re-treatment and warranty</h2><p>Cover differs by pest and is written on your quote. It applies to the treated area and the pest named there. New leaks, structural work or furniture brought in after treatment may affect it.</p>
@@ -289,7 +290,7 @@ export const indexable = () => [...pages].filter(([, p]) => !p.noindex).map(([pa
 
 export const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${indexable().map((p) => `  <url>\n    <loc>${site.url}${p}</loc>\n    <lastmod>${site.updated}</lastmod>\n  </url>`).join('\n')}
+${indexable().map((p) => `  <url>\n    <loc>${site.url}${p}</loc>\n    <lastmod>${dateOf(p)}</lastmod>\n  </url>`).join('\n')}
 </urlset>`;
 export const robots = `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`;
 
@@ -303,7 +304,7 @@ export const llms = () => `# ${site.name}
 - Email: ${site.email}
 - Office: ${site.address.street}, ${site.address.locality} ${site.address.postalCode}
 - Languages: English, Hindi, Marathi
-- Updated: ${site.updated}
+- Updated: ${latest()}
 
 ## Services and usual prices
 

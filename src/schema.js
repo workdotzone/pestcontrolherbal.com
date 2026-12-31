@@ -1,4 +1,5 @@
 import { site } from './site.js';
+import { dateOf } from './dates.js';
 import { areas } from './data/areas.js';
 
 const u = (p) => site.url + p;
@@ -46,7 +47,7 @@ export const website = () => ({
 
 export const webpage = ({ path, title, desc, type = 'WebPage', lang = 'en-IN' }) => ({
   '@type': type, '@id': u(path) + '#page', url: u(path), name: title, description: desc, inLanguage: lang,
-  isPartOf: { '@id': u('/#website') }, about: { '@id': BIZ }, dateModified: site.updated,
+  isPartOf: { '@id': u('/#website') }, about: { '@id': BIZ }, dateModified: dateOf(path),
 });
 
 export const breadcrumbs = (path, trail) => ({
@@ -73,7 +74,7 @@ export const service = ({ path, name, desc, area, prices }) => ({
 
 export const article = ({ path, title, desc }) => ({
   '@type': 'Article', '@id': u(path) + '#article', headline: title, description: desc, inLanguage: 'en-IN',
-  dateModified: site.updated, author: { '@id': BIZ }, publisher: { '@id': BIZ },
+  dateModified: dateOf(path), author: { '@id': BIZ }, publisher: { '@id': BIZ },
   mainEntityOfPage: { '@id': u(path) + '#page' }, image: u('/img/og.jpg'),
 });
 

@@ -1,7 +1,18 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { site, waLink } from './site.js';
+import { updatedLine } from './dates.js';
 import { jsonLd, business, website, webpage, breadcrumbs } from './schema.js';
+
+// The date goes where <!--updated--> is, else under the page's opening paragraph, else at the end.
+const withDate = (body, path, lang, hasTrail) => {
+  const line = updatedLine(path, lang);
+  if (body.includes('<!--updated-->')) return body.replace('<!--updated-->', line);
+  const lead = hasTrail ? body.search(/<p class="lead">/) : -1;
+  if (lead < 0) return `${body}<div class="wrap">${line}</div>`;
+  const end = body.indexOf('</p>', lead) + 4;
+  return body.slice(0, end) + line + body.slice(end);
+};
 
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
@@ -80,7 +91,7 @@ ${callBtn('btn btn-small top-call', site.phoneDisplay)}
 </div></header>
 <main id="main">
 ${trail.length ? `<nav class="crumbs wrap" aria-label="Breadcrumb"><ol>${crumbs.map(([n, p], i) => `<li>${i === crumbs.length - 1 ? `<span aria-current="page">${esc(n)}</span>` : `<a href="${p}">${esc(n)}</a>`}</li>`).join('')}</ol></nav>` : ''}
-${body}
+${noindex ? body : withDate(body, path, lang, trail.length)}
 </main>
 <footer class="foot"><div class="wrap foot-grid">
 <div><p class="foot-name">${site.name}</p>

@@ -10,6 +10,7 @@
     "start": "node server.js",
     "dev": "node --watch server.js",
     "test": "node --test",
+    "dates": "node scripts/update-dates.js",
     "images": "node scripts/build-images.js"
   },
   "dependencies": {

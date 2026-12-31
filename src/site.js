@@ -29,9 +29,6 @@ export const site = {
     'https://www.twitter.com/pestcontrolherbal',
   ],
   gaId: 'G-PSY120N7NK',
-  // Shown on pages and used as sitemap lastmod. Update it when content really changes.
-  updated: '2026-12-30',
-  updatedDisplay: '30 December 2026',
 };
 
 export const waLink = (text = 'Hi, I need pest control in Mumbai.') =>

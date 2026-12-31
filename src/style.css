@@ -58,6 +58,7 @@ ul,ol{padding:0;list-style:none}
 .hero-copy{padding-block:clamp(2.5rem,6vw,5.5rem)}
 .lead{font-size:clamp(1.15rem,1.6vw,1.35rem);line-height:1.5;margin-top:1.25rem;max-width:60ch}
 .fine{font-size:1rem;margin-top:1rem}
+.updated{font-size:.95rem;margin:.75rem 0}
 .building{position:relative;width:100%;max-width:33rem;margin:2.5rem auto 0}
 .building svg{display:block;width:100%;height:auto}
 .shade{fill:#0a3b2f;opacity:0;transition:opacity .35s}
