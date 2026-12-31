@@ -1,4 +1,4 @@
-// Area pages, live at /pest-control-<slug>.html.
+// Area pages, live at /pest-control-<slug>.
 // Rule: add an area only when you can write something true about it that would be
 // false for its neighbour. test/site.test.js fails if two pages read too alike.
 export const zones = [

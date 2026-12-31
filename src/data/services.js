@@ -1,4 +1,4 @@
-// Service pages. `slug` is the live URL without .html: do not rename without adding a redirect.
+// Service pages. `slug` is the live URL: do not rename without adding a redirect.
 // Prices are the ranges already published on the previous website.
 const generic = [
   ['Basic treatment', '₹2,500 – ₹4,000'],

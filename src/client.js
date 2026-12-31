@@ -6,7 +6,7 @@
     window.gtag = function () { dataLayer.push(arguments); };
     gtag('js', new Date());
     gtag('config', 'G-PSY120N7NK');
-    if (location.pathname === '/thank-you.html') gtag('event', 'generate_lead', { method: 'form' });
+    if (location.pathname === '/thank-you') gtag('event', 'generate_lead', { method: 'form' });
     addEventListener('load', function () {
       var s = document.createElement('script');
       s.async = true;

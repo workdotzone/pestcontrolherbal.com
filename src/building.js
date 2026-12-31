@@ -1,12 +1,12 @@
 // The cutaway Mumbai building used as the homepage hero. Pins are real links.
 const pins = [
-  ['tank', '/mosquito-control.html', 'Mosquitoes', 'water tank'],
-  ['bed', '/bed-bug-control.html', 'Bed bugs', 'bedroom'],
-  ['balcony', '/bird-netting.html', 'Pigeons', 'balcony'],
-  ['kitchen', '/cockroach-control.html', 'Cockroaches', 'kitchen'],
-  ['wardrobe', '/termites-control.html', 'Termites', 'wardrobe'],
-  ['shop', '/ant-control.html', 'Ants', 'kirana shop'],
-  ['drain', '/rodent-control.html', 'Rats', 'drain'],
+  ['tank', '/mosquito-control', 'Mosquitoes', 'water tank'],
+  ['bed', '/bed-bug-control', 'Bed bugs', 'bedroom'],
+  ['balcony', '/bird-netting', 'Pigeons', 'balcony'],
+  ['kitchen', '/cockroach-control', 'Cockroaches', 'kitchen'],
+  ['wardrobe', '/termites-control', 'Termites', 'wardrobe'],
+  ['shop', '/ant-control', 'Ants', 'kirana shop'],
+  ['drain', '/rodent-control', 'Rats', 'drain'],
 ];
 const room = (id, x, y, w, h, fill, inner) => `<g class="room r-${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>${inner}<rect class="shade" x="${x}" y="${y}" width="${w}" height="${h}"/></g>`;
 

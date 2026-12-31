@@ -91,7 +91,7 @@ test('crawl files', async () => {
   assert.match(await (await get('/llms.txt')).text(), /99200 59059/);
   const missing = await get('/nope.html');
   assert.equal(missing.status, 404);
-  for (const [from, to] of [['/about', '/about.html'], ['/ABOUT.html', '/about.html'], ['/hi', '/hi/'], ['/index.html?utm=1', '/?utm=1'], ['/services.html/', '/services.html']]) {
+  for (const [from, to] of [['/about.html', '/about'], ['/ABOUT.html', '/about'], ['/about/', '/about'], ['/hi', '/hi/'], ['/index.html?utm=1', '/?utm=1'], ['/services.html/', '/services'], ['/contact.html?utm=1', '/contact?utm=1']]) {
     const r = await get(from);
     assert.equal(r.status, 301, from); assert.equal(r.headers.get('location'), to);
   }
@@ -110,7 +110,7 @@ test('booking form saves good leads and rejects bad ones', async () => {
   assert.equal((await post({ name: 'Bot', phone: '9876543210', website: 'spam' })).status, 303);
   assert.ok(!existsSync(file), 'nothing saved yet');
   const ok = await post({ name: 'Test Person', phone: '+91 98765 43210', pest: 'Termite control', area: 'Dadar', message: 'line1\nline2' });
-  assert.equal(ok.headers.get('location'), '/thank-you.html');
+  assert.equal(ok.headers.get('location'), '/thank-you');
   const lead = JSON.parse(readFileSync(file, 'utf8'));
   assert.equal(lead.phone, '+919876543210');
   assert.equal(lead.area, 'Dadar');
@@ -146,7 +146,7 @@ test('every page shows 12 FAQs and its schema matches them', () => {
   }
   // Pest questions may be shared by a service page and a few areas, never by many pages.
   for (const [a, p] of answers) if (p.length > 6) problems.push(`${p.length} pages share: ${a.slice(0, 60)}`);
-  const areaPaths = areas.map((a) => `/pest-control-${a.slug}.html`);
+  const areaPaths = areas.map((a) => `/pest-control-${a.slug}`);
   for (let i = 0; i < areaPaths.length; i++) for (let j = i + 1; j < areaPaths.length; j++) {
     const both = [...answers.values()].filter((p) => p.includes(areaPaths[i]) && p.includes(areaPaths[j])).length;
     if (both > 1) problems.push(`${areaPaths[i]} and ${areaPaths[j]} share ${both} answers`);
@@ -173,5 +173,16 @@ test('page dates are real and agree on the page, in the schema and in the sitema
     if (shown.length !== 1 || shown[0] !== page.dateModified || shown[0] !== map.get(site.url + path)) problems.push(`${path} dates disagree`);
     if (shown[0] > tomorrow) problems.push(`${path} is dated in the future`);
   }
+  assert.deepEqual(problems, []);
+});
+
+test('addresses have no .html, and every old .html address redirects once', async () => {
+  const problems = [];
+  for (const [path, { html }] of pages) if (path.includes('.html') || /\.html\b/.test(html)) problems.push(`${path} still uses .html`);
+  for (const f of ['/sitemap.xml', '/llms.txt', '/app.js']) if ((await (await get(f)).text()).includes('.html')) problems.push(`${f} still uses .html`);
+  await Promise.all([...pages.keys()].filter((p) => !p.endsWith('/')).map(async (p) => {
+    const r = await get(`${p}.html`); await r.arrayBuffer();
+    if (r.status !== 301 || r.headers.get('location') !== p) problems.push(`${p}.html ${r.status} ${r.headers.get('location')}`);
+  }));
   assert.deepEqual(problems, []);
 });

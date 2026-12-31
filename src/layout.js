@@ -41,7 +41,7 @@ export const picture = (name, alt, { eager = false, sizes = '(min-width: 800px) 
 
 const logo = `<svg class="logo" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="9" fill="#0a3b2f"/><path d="M20 33V18" stroke="#ffc629" stroke-width="3" stroke-linecap="round"/><path d="M19 21C9 21 8 13 8 8c7 0 11 4 11 13z" fill="#ffc629"/><path d="M21 25c0-8 4-11 11-11 0 7-3 11-11 11z" fill="#9fd8a4"/></svg>`;
 
-const nav = [['/services.html', 'Services'], ['/pest-control-rates-mumbai.html', 'Rates'], ['/locations.html', 'Areas'], ['/guides.html', 'Guides'], ['/about.html', 'About'], ['/contact.html', 'Contact']];
+const nav = [['/services', 'Services'], ['/pest-control-rates-mumbai', 'Rates'], ['/locations', 'Areas'], ['/guides', 'Guides'], ['/about', 'About'], ['/contact', 'Contact']];
 
 /** Renders a complete document. `trail` is [[name, path], ...] and starts after Home. */
 export function layout({ path, title, desc, body, trail = [], schema = [], pageType, noindex = false, lang = 'en-IN', alternates = false, preloadImg }) {
@@ -98,11 +98,11 @@ ${noindex ? body : withDate(body, path, lang, trail.length)}
 <address>${site.address.street}, ${site.address.locality}, ${site.address.region} ${site.address.postalCode}</address>
 <p><a href="tel:${site.phone}">${site.phoneDisplay}</a><br><a href="tel:${site.phone2}">${site.phone2Display}</a><br><a href="mailto:${site.email}">${site.email}</a></p>
 <p>Phones open 24 hours, every day</p></div>
-<nav aria-label="Popular services"><h2>Services</h2><a href="/cockroach-control.html">Cockroach control</a><a href="/termites-control.html">Termite control</a><a href="/bed-bug-control.html">Bed bug treatment</a><a href="/rodent-control.html">Rat control</a><a href="/bird-netting.html">Bird netting</a><a href="/commercial-pest-control.html">Commercial AMC</a><a href="/services.html">All services</a></nav>
-<nav aria-label="Popular areas"><h2>Areas</h2><a href="/pest-control-andheri.html">Andheri</a><a href="/pest-control-bandra.html">Bandra</a><a href="/pest-control-borivali.html">Borivali</a><a href="/pest-control-powai.html">Powai</a><a href="/pest-control-thane.html">Thane</a><a href="/pest-control-navi-mumbai.html">Navi Mumbai</a><a href="/locations.html">All areas</a></nav>
-<nav aria-label="Company"><h2>Company</h2><a href="/about.html">About us</a><a href="/appointment.html">Book a visit</a><a href="/guides.html">Guides</a><a href="/hi/" hreflang="hi" lang="hi">हिन्दी</a><a href="/mr/" hreflang="mr" lang="mr">मराठी</a><a href="/privacy-policy.html">Privacy policy</a><a href="/terms-conditions.html">Terms</a></nav>
+<nav aria-label="Popular services"><h2>Services</h2><a href="/cockroach-control">Cockroach control</a><a href="/termites-control">Termite control</a><a href="/bed-bug-control">Bed bug treatment</a><a href="/rodent-control">Rat control</a><a href="/bird-netting">Bird netting</a><a href="/commercial-pest-control">Commercial AMC</a><a href="/services">All services</a></nav>
+<nav aria-label="Popular areas"><h2>Areas</h2><a href="/pest-control-andheri">Andheri</a><a href="/pest-control-bandra">Bandra</a><a href="/pest-control-borivali">Borivali</a><a href="/pest-control-powai">Powai</a><a href="/pest-control-thane">Thane</a><a href="/pest-control-navi-mumbai">Navi Mumbai</a><a href="/locations">All areas</a></nav>
+<nav aria-label="Company"><h2>Company</h2><a href="/about">About us</a><a href="/appointment">Book a visit</a><a href="/guides">Guides</a><a href="/hi/" hreflang="hi" lang="hi">हिन्दी</a><a href="/mr/" hreflang="mr" lang="mr">मराठी</a><a href="/privacy-policy">Privacy policy</a><a href="/terms-conditions">Terms</a></nav>
 </div><p class="wrap foot-end">© ${new Date().getFullYear()} ${site.name}</p></footer>
-<nav class="dock" aria-label="Quick contact">${callBtn('', 'Call')}${waBtn('', 'WhatsApp')}<a href="/appointment.html">${icon('calendar')}Book</a></nav>
+<nav class="dock" aria-label="Quick contact">${callBtn('', 'Call')}${waBtn('', 'WhatsApp')}<a href="/appointment">${icon('calendar')}Book</a></nav>
 </body>
 </html>`;
 }

@@ -50,16 +50,12 @@ app.use(express.static(fileURLToPath(new URL('public', import.meta.url)), {
   setHeaders: (res, path) => res.set('Cache-Control', /\.(css|js|woff2)$/.test(path) ? 'public, max-age=31536000, immutable' : 'public, max-age=2592000'),
 }));
 
-/** Where an address that is not a page should go, or undefined. Always one hop. */
+/** Where an address that is not a page should go, or undefined. Always one hop. Old addresses ended in .html. */
 export function resolveOld(path) {
-  const p = path.toLowerCase();
-  if (isOldCleaningUrl(p)) return cleaningHub;
-  if (redirects[p]) return redirects[p];
-  const base = p.replace(/\/+$/, '').replace(/\.html$/, '');
-  for (const c of [`${base}.html`, `${base}/`]) {
-    if (c !== path && pages.has(c)) return c;
-    if (redirects[c]) return redirects[c];
-  }
+  const base = path.toLowerCase().replace(/\/+$/, '').replace(/\.html$/, '');
+  if (isOldCleaningUrl(base)) return cleaningHub;
+  if (redirects[base]) return redirects[base];
+  return [base, `${base}/`].find((c) => c !== path && pages.has(c));
 }
 
 app.get(/.*/, (req, res, next) => {
@@ -81,14 +77,14 @@ const hits = new Map();
 setInterval(() => hits.clear(), 600_000).unref();
 
 app.post('/book', express.urlencoded({ extended: false, limit: '10kb' }), async (req, res) => {
-  if (req.body?.website) return res.redirect(303, '/thank-you.html'); // honeypot: pretend it worked
+  if (req.body?.website) return res.redirect(303, '/thank-you'); // honeypot: pretend it worked
   const check = validate(req.body);
   if (!check.ok) return html(res, appointmentPage({ values: check.values, errors: check.errors }), 422);
   const n = (hits.get(req.ip) ?? 0) + 1;
   hits.set(req.ip, n);
   if (n > 5) return html(res, errorPage, 429);
   await saveLead(check.values, check.phone);
-  res.redirect(303, '/thank-you.html');
+  res.redirect(303, '/thank-you');
 });
 
 app.use((req, res) => html(res, notFound, 404));

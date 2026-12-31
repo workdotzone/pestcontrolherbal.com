@@ -1,5 +1,5 @@
 import { serviceBySlug } from './services.js';
-const L = (slug, text) => `<a href="/${slug}.html">${text ?? serviceBySlug[slug].name.toLowerCase()}</a>`;
+const L = (slug, text) => `<a href="/${slug}">${text ?? serviceBySlug[slug].name.toLowerCase()}</a>`;
 
 // Body strings are trusted HTML written by us.
 export const guides = [

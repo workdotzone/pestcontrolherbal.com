@@ -25,7 +25,7 @@ Is there a warranty on bed bug treatment? | Three follow-up visits are included 
 How do I know if bites are from bed bugs or mosquitoes? | Bed bug bites often appear in a line on skin that was uncovered during sleep. Bites alone prove nothing, so look for rust-coloured spots on the mattress piping.
 Do bed bugs spread disease? | They are not known to pass disease to people through bites. The harm is itching, broken sleep, stress and skin infection from scratching.
 Can sunlight kill bed bugs in a mattress? | Not reliably. The surface gets hot, but bugs move to the cool side or deep into the seams. Strong sun does help for sheets and thin covers.
-Can I bring bed bugs home from a train or hotel? | Yes, luggage is their usual route. Keep bags off the bed, check mattress seams on arrival, and wash travel clothes in hot water when you return. See our <a href="/guides/check-for-bed-bugs-after-travel.html">check after travel</a>.
+Can I bring bed bugs home from a train or hotel? | Yes, luggage is their usual route. Keep bags off the bed, check mattress seams on arrival, and wash travel clothes in hot water when you return. See our <a href="/guides/check-for-bed-bugs-after-travel">check after travel</a>.
 Should the whole flat be treated for bed bugs? | At least every sleeping and sitting place should be inspected. Bugs spread to sofas and the next bedroom early, and one missed spot can restart the problem.`,
   'rodent-control': `
 How long does it take to get rid of rats? | A moderate infestation takes two to four weeks with two or three follow-up visits. It ends only when the entry gaps are closed.
